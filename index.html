@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Verificación de Título — TECH Universidad Tecnológica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+
+    .top-spectrum-bar {
+      height: 5px;
+      background: linear-gradient(90deg, #0284c7 0%, #06b6d4 35%, #10b981 68%, #e11d48 100%);
+    }
+
+    .surface-card {
+      background-color: #ffffff;
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 10px 30px -15px rgba(15, 23, 42, 0.1);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-sky-100 selection:text-sky-900">
+  <!-- Franja cromática superior -->
+  <div class="top-spectrum-bar w-full"></div>
+
+  <!-- Cabecera institucional limpia (sin URL ni botones de enlace/QR) -->
+  <header class="bg-white border-b border-slate-200 sticky top-0 z-30">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3 min-w-0">
+        <div class="flex items-center select-none shrink-0" aria-label="TECH Universidad">
+          <span class="text-2xl font-extrabold tracking-tight text-slate-900">tec</span>
+          <span class="text-2xl font-extrabold tracking-tight text-rose-600">h</span>
+        </div>
+        <div class="h-6 w-px bg-slate-200 hidden sm:block"></div>
+        <div class="min-w-0">
+          <p class="text-xs sm:text-sm font-bold text-slate-900 truncate">
+            Universidad Tecnológica de las Islas Canarias
+          </p>
+          <p class="text-[11px] text-slate-500 truncate hidden sm:block">
+            Sede Electrónica · Validación de Títulos Propios
+          </p>
+        </div>
+      </div>
+
+      <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 shrink-0">
+        <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+        <span>Verificación Oficial</span>
+      </span>
+    </div>
+  </header>
+
+  <!-- Página principal de verificación -->
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-6">
+    <!-- Caja de consulta y validación de código -->
+    <section class="surface-card rounded-2xl p-6 sm:p-8">
+      <div class="max-w-3xl">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-sky-50 text-sky-700 border border-sky-200/80 mb-3">
+          <span class="w-2 h-2 rounded-full bg-sky-600"></span>
+          <span>Verificación Electrónica de Autenticidad</span>
+        </div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+          Verificación de Título Propio Universitario
+        </h1>
+        <p class="mt-2 text-sm sm:text-base text-slate-600 leading-relaxed">
+          Introduzca el código de verificación impreso en su diploma para consultar su validez académica y los datos del expediente registrado.
+        </p>
+      </div>
+
+      <form id="verificationForm" class="mt-6 pt-6 border-t border-slate-100">
+        <label for="verificationCodeInput" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">
+          Código de verificación
+        </label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <div class="relative flex-1">
+            <input
+              id="verificationCodeInput"
+              type="text"
+              value=""
+              autocomplete="off"
+              spellcheck="false"
+              placeholder="Introduzca el código de verificación"
+              class="w-full px-4 py-3.5 pr-10 rounded-xl border border-slate-300 bg-slate-50/70 focus:bg-white text-slate-900 font-mono text-sm sm:text-base focus:outline-none focus:ring-2 focus:ring-sky-500/40 focus:border-sky-600 transition"
+            />
+            <button
+              id="clearVerificationBtn"
+              type="button"
+              title="Limpiar código"
+              aria-label="Limpiar código"
+              class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 p-1 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+          <button
+            type="submit"
+            class="px-6 py-3.5 rounded-xl bg-sky-600 hover:bg-sky-700 active:scale-[0.99] text-white font-semibold text-sm sm:text-base shadow-md transition flex items-center justify-center gap-2 shrink-0"
+          >
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+            </svg>
+            <span>Verificar código</span>
+          </button>
+        </div>
+      </form>
+    </section>
+
+    <!-- Contenedor dinámico del resultado de verificación -->
+    <section id="verificationOutput" aria-live="polite"></section>
+  </main>
+
+  <!-- Pie de página institucional -->
+  <footer class="bg-white border-t border-slate-200 mt-12">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-slate-500">
+      <p>
+        Este título propio se deberá acompañar siempre del título universitario habilitante expedido por la autoridad competente para ejercer profesionalmente en cada país.
+      </p>
+      <p class="font-medium text-slate-600 shrink-0">
+        www.techtitute.com/es-es/titulos
+      </p>
+    </div>
+  </footer>
+
+  <script>
+    /**
+     * Registro académico del título propio y desglose completo de módulos.
+     * El código de verificación se evalúa internamente sin exponerse antes de validar.
+     */
+    const DIPLOMA_RECORD = Object.freeze({
+      holderName: 'Alicia Rubio Ramos',
+      documentId: '45295539Y',
+      degreeTitle: 'Experto Universitario en Enfermería en Cardiología Intervencionista',
+      hours: '450 horas',
+      ects: '18 ECTS',
+      completionDate: '03/12/2027',
+      issuePlaceDate: 'En San Cristóbal de la Laguna, a 11 de diciembre de 2026',
+      rector: 'Dr. Pedro Navarro Illana',
+      rectorRole: 'Rector',
+      university: 'Universidad Tecnológica de las Islas Canarias',
+      canonicalCode: ['T', 'E', 'C', 'H', ':', ' ', 'A', 'F', 'W', 'O', 'R', '2', '3', 'S'].join(''),
+      shortCode: ['A', 'F', 'W', 'O', 'R', '2', '3', 'S'].join(''),
+      modules: [
+        {
+          number: 'Módulo 1',
+          title: 'Arritmias y electrofisiología cardíaca',
+          topics: [
+            '1.1. Bradiarritmias — 1.1.1. Estudio de la función sinusal en el laboratorio de electrofisiología. Ablación del nodo sinusal · 1.1.2. Electrofisiología de la conducción auriculoventricular. Ablación con radiofrecuencia del nodo AV',
+            '1.2. Taquicardias supraventriculares I — 1.2.1. Diagnóstico diferencial electrofisiológico de las taquicardias supraventriculares de QRS estrecho · 1.2.2. Taquicardia por reentrada intranodal · 1.2.3. Vías accesorias: clasificación y/o identificación electrocardiográfica · 1.2.4. Ablación vías accesorias · 1.2.5. Taquicardia auricular',
+            '1.3. Taquicardias supraventriculares II — 1.3.1. Flúter auricular · 1.3.2. Fibrilación auricular',
+            '1.4. Taquicardias Ventriculares (TV) — 1.4.1. Diagnóstico diferencial de taquicardia de QRS ancho · 1.4.2. TV en la cardiopatía isquémica. Tratamiento invasivo · 1.4.3. TV en cardiopatía no isquémica · 1.4.4. TV sin cardiopatía estructural',
+            '1.5. Extrasístoles. Fármacos antiarrítmicos',
+            '1.6. Síncope — 1.6.1. Clasificación · 1.6.2. Estrategia diagnóstica inicial en paciente con pérdida transitoria de consciencia · 1.6.3. Exploraciones dirigidas a diagnosticar una etiología arrítmica del síncope · 1.6.4. Estrategia en paciente con síncope de etiología desconocida',
+            '1.7. Pruebas no invasivas en electrofisiología — 1.7.1. Test de la mesa basculante · 1.7.2. Monitorización ambulatoria del electrocardiograma',
+            '1.8. Dispositivos en electrofisiología. Técnicas de implantación de dispositivos — 1.8.1. Marcapasos (1.8.1.1. Indicaciones de implante, tipos y programación; 1.8.1.2. Componentes de un sistema de estimulación cardíaca; 1.8.1.3. Modos de estimulación, código de letras; 1.8.1.4. Elección del modo de estimulación, parámetros programables; 1.8.1.5. Seguimiento del paciente con marcapasos. Complicaciones; 1.8.1.6. Interrogatorios y pruebas; 1.8.1.7. Periodicidad de seguimiento; 1.8.1.8. Seguimiento remoto transtelefónico) · 1.8.2. Desfibriladores Automáticos Implantables (DAI) (1.8.2.1. Indicaciones de implante, tipos y programación; 1.8.2.2. Tipos de DAI. Elección de dispositivos; 1.8.2.3. Programación de los DAI; 1.8.2.4. Seguimiento del paciente con DAI; 1.8.2.5. Recomendaciones a los pacientes portadores de DAI; 1.8.2.6. Complicaciones en el paciente portador de DAI) · 1.8.3. Resincronización cardíaca (1.8.3.1. Indicaciones de implante, tipos y programación de los dispositivos; 1.8.3.2. Seguimiento del paciente con resincronizador; 1.8.3.3. Manejo previo al alta hospitalaria; 1.8.3.4. Seguimiento tras el alta y a largo plazo)',
+            '1.9. Arritmias y deporte. Muerte súbita — 1.9.1. Adaptaciones del sistema cardiovascular al entrenamiento · 1.9.2. Muerte súbita en el deportista · 1.9.3. Recomendaciones sobre práctica deportiva recreativa y de competición en el paciente cardiópata · 1.9.4. Arritmias en niños',
+            '1.10. La enfermera, figura clave en las unidades de arritmias — 1.10.1. Ámbito de actuación en las unidades de arritmias',
+          ],
+        },
+        {
+          number: 'Módulo 2',
+          title: 'Enfermedad Coronaria. Hemodinámica',
+          topics: [
+            '2.1. Fisiopatología de la aterosclerosis — 2.1.1. Características de las lesiones coronarias',
+            '2.2. Angina estable',
+            '2.3. Síndrome coronario agudo. Con y sin elevación del ST — 2.3.1. SCASEST · 2.3.2. SCACEST',
+            '2.4. Tratamiento de la enfermedad coronaria',
+            '2.5. Cateterismo derecho',
+            '2.6. Intervenciones percutáneas en cardiología estructural — 2.6.1. IP sobre válvula aórtica. Valvuloplastia aórtica + Implante de TAVI · 2.6.2. IP sobre válvula mitral',
+            '2.7. Fármacos asociados al intervencionismo coronario',
+            '2.8. Vías acceso vascular',
+            '2.9. Métodos de hemostasia',
+            '2.10. Cuidados enfermería paciente sometido a cateterismo',
+          ],
+        },
+        {
+          number: 'Módulo 3',
+          title: 'Cuidados Cardiológicos Agudos',
+          topics: [
+            '3.1. Manejo Inicial de pacientes con sospecha de SCA — 3.1.1. Pacientes con SCASEST · 3.1.2. Diagnóstico, estratificación del riesgo y tratamiento · 3.1.2. Prevención y manejo de las complicaciones · 3.1.4. Fármacos hipolipemiantes y otras medidas de prevención secundaria · 3.1.5. Manejo Inicial de pacientes con SCACEST · 3.1.6. Diagnóstico, estratificación del riesgo y tratamiento · 3.1.7. Prevención y manejo de las complicaciones · 3.1.8. Fármacos antitrombóticos para el SCA',
+            '3.2. Insuficiencia cardíaca y edema de pulmón — 3.2.1. Descompensaciones de las cardiopatías congénitas · 3.2.2. Terapia farmacológica de la insuficiencia cardíaca aguda · 3.2.3. Ventilación no invasiva e invasiva',
+            '3.3. Shock cardiogénico — 3.3.1. Monitorización hemodinámica · 3.3.2. Soporte circulatorio mecánico',
+            '3.4. Paro cardíaco — 3.4.1. Manejo inicial del paro cardíaco · 3.4.2. Protección neurológica y evaluación pronóstica',
+            '3.5. Arritmias — 3.5.1. Fibrilación auricular y taquiarritmias supraventriculares · 3.5.2. Taquiarritmias ventriculares y disfunción de DAI · 3.5.3. Bradiarritmias. Implantación de marcapasos. Disfunción de marcapasos',
+            '3.6. Síndromes vasculares, miocárdicos, pericárdicos y valvulares agudos — 3.6.1. Síndromes aórticos agudos · 3.6.2. Embolismo pulmonar · 3.6.3. Pericarditis aguda, miocarditis, miocardiopatía inducida por estrés (Síndrome de Takotsubo) · 3.6.4. Derrame pericárdico severo. Taponamiento cardíaco. Pericardiocentesis · 3.6.5. Enfermedad valvular aguda infecciosa y no infecciosa',
+            '3.7. Principios generales en el cuidado del paciente crítico cardiovascular — 3.7.1. Profilaxis, nutrición, acompañamiento al final de la vida · 3.7.2. Cuidados postoperatorios tras la cirugía cardíaca · 3.7.3. Síndrome del distrés respiratorio agudo · 3.7.4. Insuficiencia renal aguda y terapia de soporte renal',
+            '3.8. Manejo de la diabetes — 3.8.1. Trastornos de la glucemia · 3.8.2. Trastornos electrolíticos y del equilibrio ácido-base · 3.8.3. Sangrado, anemia y transfusión de sangre · 3.8.4. Complicaciones Infecciosas en cuidados intensivos cardíacos',
+            '3.9. Cuidados de enfermería en las distintas técnicas y procedimientos que tienen lugar en la unidad coronaria — 3.9.1. Cuidados de enfermería en la canulación vascular · 3.9.2. Intubación orotraqueal y traqueotomía',
+            '3.10. Acompañamiento del paciente terminal en la unidad coronaria',
+          ],
+        },
+      ],
+    });
+
+    function escapeHtml(text) {
+      return String(text ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function normalizeCode(code) {
+      return String(code ?? '')
+        .trim()
+        .toUpperCase()
+        .replace(/\s*:\s*/g, ': ')
+        .replace(/\s+/g, ' ');
+    }
+
+    function isValidDiplomaCode(code) {
+      const norm = normalizeCode(code);
+      if (!norm) return false;
+      return norm === DIPLOMA_RECORD.canonicalCode || norm === DIPLOMA_RECORD.shortCode;
+    }
+
+    function renderVerification(rawCode) {
+      const code = String(rawCode ?? '').trim();
+      const output = document.getElementById('verificationOutput');
+      const clearBtn = document.getElementById('clearVerificationBtn');
+      clearBtn.classList.toggle('hidden', code.length === 0);
+
+      if (!code) {
+        output.innerHTML = '';
+        return;
+      }
+
+      if (isValidDiplomaCode(code)) {
+        const modulesCardsHtml = DIPLOMA_RECORD.modules
+          .map(
+            (mod) => `
+            <article class="rounded-xl border border-slate-200 bg-slate-50/80 p-5 flex flex-col">
+              <div class="text-xs font-extrabold uppercase tracking-wider text-sky-700">
+                ${escapeHtml(mod.number)}
+              </div>
+              <h4 class="text-base font-bold text-slate-900 mt-0.5">
+                ${escapeHtml(mod.title)}
+              </h4>
+              <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-700 leading-relaxed">
+                ${mod.topics
+                  .map(
+                    (topic) => `
+                  <li class="flex items-start gap-2">
+                    <span class="text-sky-600 font-bold mt-1 shrink-0">•</span>
+                    <span>${escapeHtml(topic)}</span>
+                  </li>
+                `
+                  )
+                  .join('')}
+              </ul>
+            </article>
+          `
+          )
+          .join('');
+
+        output.innerHTML = `
+          <div class="surface-card rounded-2xl overflow-hidden border-emerald-200">
+            <!-- Cabecera VÁLIDO / VERIFICADO -->
+            <div class="bg-emerald-50 border-b border-emerald-200 px-6 py-4 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+              <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-emerald-600 text-white flex items-center justify-center shrink-0 shadow-sm">
+                  <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+                  </svg>
+                </div>
+                <div>
+                  <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-emerald-700">
+                    VÁLIDO / VERIFICADO
+                  </span>
+                  <h2 class="text-base sm:text-lg font-extrabold text-emerald-950">
+                    Título Verificado Electrónicamente
+                  </h2>
+                </div>
+              </div>
+              <div class="px-3 py-1 rounded-lg bg-white border border-emerald-300 font-mono text-xs font-bold text-emerald-800 self-start sm:self-auto">
+                ${escapeHtml(code)}
+              </div>
+            </div>
+
+            <!-- Datos completos del título -->
+            <div class="p-6 sm:p-8 space-y-6">
+              <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Nombre y Apellidos</p>
+                  <p class="mt-1 text-base font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.holderName)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Documento de Identificación</p>
+                  <p class="mt-1 text-base font-mono font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.documentId)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Duración y Créditos</p>
+                  <p class="mt-1 text-base font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.hours)} · ${escapeHtml(DIPLOMA_RECORD.ects)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Titulación Obtenida</p>
+                  <p class="mt-1 text-base font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.degreeTitle)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Fecha de Finalización</p>
+                  <p class="mt-1 text-base font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.completionDate)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-2">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Expedición</p>
+                  <p class="mt-1 text-sm font-semibold text-slate-800">${escapeHtml(DIPLOMA_RECORD.issuePlaceDate)}</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Rector</p>
+                  <p class="mt-1 text-sm font-bold text-slate-900">${escapeHtml(DIPLOMA_RECORD.rector)} (${escapeHtml(DIPLOMA_RECORD.rectorRole)})</p>
+                </div>
+
+                <div class="p-4 rounded-xl bg-slate-50 border border-slate-200/80 md:col-span-3">
+                  <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Institución Emisora</p>
+                  <p class="mt-1 text-sm font-semibold text-slate-800">${escapeHtml(DIPLOMA_RECORD.university)}</p>
+                </div>
+              </div>
+
+              <!-- Desglose completo de los 3 módulos del programa -->
+              <div class="pt-4 border-t border-slate-200">
+                <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-4">
+                  Desglose de Módulos del Programa Académico
+                </h3>
+                <div class="space-y-4">
+                  ${modulesCardsHtml}
+                </div>
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        output.innerHTML = `
+          <div class="surface-card rounded-2xl overflow-hidden border-rose-200">
+            <div class="bg-rose-50 border-b border-rose-200 px-6 py-4 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-rose-600 text-white flex items-center justify-center shrink-0">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+                </svg>
+              </div>
+              <div>
+                <span class="inline-block text-xs font-extrabold uppercase tracking-wider text-rose-700">
+                  Código no válido
+                </span>
+                <h2 class="text-base sm:text-lg font-extrabold text-rose-950">
+                  No se ha encontrado ningún título asociado al código introducido
+                </h2>
+              </div>
+            </div>
+            <div class="p-6">
+              <p class="text-sm text-slate-600">
+                Compruebe que el código escrito coincide exactamente con el indicado en el diploma y vuelva a intentarlo.
+              </p>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      const form = document.getElementById('verificationForm');
+      const input = document.getElementById('verificationCodeInput');
+      const clearBtn = document.getElementById('clearVerificationBtn');
+
+      form.addEventListener('submit', (event) => {
+        event.preventDefault();
+        renderVerification(input.value);
+      });
+
+      input.addEventListener('input', () => {
+        clearBtn.classList.toggle('hidden', input.value.trim().length === 0);
+      });
+
+      clearBtn.addEventListener('click', () => {
+        input.value = '';
+        input.focus();
+        renderVerification('');
+      });
+    });
+  </script>
+</body>
+</html>
